@@ -111,16 +111,17 @@ Answers: `$D,x1:0,...,x8:0#` and `$A,x1:4096,...,x8:4096#`. On the real sensor t
 |---|---|---|
 | 1 | All sensors on white | white of the 8 sensors |
 | 2 to 7 | Black line under one sensor at a time: x1, x2, x3, x6, x7, x8 | black of that sensor |
-| 8 | Robot leaving to the left (x4 starting to lose the line) | leaving_x4 |
-| 9 | Robot leaving to the right (x5 starting to lose the line) | leaving_x5 |
+| 8 | Where the correction must start (edge), leaving to the left (x4 losing the line) | leaving_x4 |
+| 9 | Where the correction must start (edge), leaving to the right (x5 losing the line) | leaving_x5 |
 
 * The black is read one sensor at a time because, with all sensors on black, the light of the neighbors increases the value.
 * x4 and x5 only have the leaving value: when following, the line stays between them.
+* Steps 8 and 9 set **when the correction starts**. The robot does not need to be exactly on the edge: put it where the correction must start. The further inside the line steps 8 and 9 are calibrated, the earlier the correction starts and the more the robot corrects. Calibrated on the edge, it only corrects when the sensor is almost out of the line.
 * The threshold of the outer sensors is the middle point between white and black.
 * Warnings: difference between white and black lower than 600, or leaving value equal to white. In these cases, repeat the step.
 
 ### Line Following
-The limits are the calibration plus the tolerance: `limit_x4 = leaving_x4 + TOLERANCE` and `limit_x5 = leaving_x5 + TOLERANCE`. Below the limit, the sensor is leaving the line.
+The limits are the values of steps 8 and 9 of the calibration: `limit_x4 = leaving_x4` and `limit_x5 = leaving_x5`. Below the limit, the sensor is leaving the line and the correction starts.
 
 | x4 | x5 | Command | LED | Meaning |
 |---|---|---|---|---|
@@ -144,19 +145,18 @@ The limits are the calibration plus the tolerance: `limit_x4 = leaving_x4 + TOLE
 | MT0 ME1 / MT0 ME0 | Enables / disables the motors in continuous mode |
 | MF MB ML MR MP | Forward, backward, left, right, pause |
 
-Settings of this example: `MT0 MC MD1 RI10 AT100 DT100 V5` with `TOLERANCE = 100`.
+Settings of this example: `MT0 MC MD1 RI10 AT100 DT100 V5`.
 
 ### Curve Concepts
-With MD1 every correction is the same arc, set by RI. The curve of the map has its own radius, so in the curves the robot alternates forward and correction.
+With MD1 every correction is the same curve, set by RI. The curve of the map has its own radius, so in the curves the robot alternates forward and correction.
 
-* Robot arc more open than the map curve: the line slips out of x4 and x5 and the robot goes backward.
-* Robot arc more closed than the map curve: the correction is stronger, but the line is not lost.
-* Rule: the robot arc must be a little more closed than the tightest part of the map. Erring to the inside is better than to the outside.
+* Robot curve more open than the map curve: the line slips out of x4 and x5 and the robot goes backward.
+* Robot curve more closed than the map curve: the correction is stronger, but the line is not lost.
+* Rule: the robot curve must be a little more closed than the most closed part of the map. Erring to the inside is better than to the outside.
 
 | Parameter | Higher | Lower |
 |---|---|---|
-| RI (how much it corrects) | More open arc, soft correction. Can lose the line in closed curves. | More closed arc, strong correction. Follows closed curves. |
-| TOLERANCE (when it corrects) | Starts correcting earlier, with x4/x5 still on the line. | Only corrects when the sensor is almost out of the line. |
+| RI (how much it corrects) | Open curve, soft correction. Can lose the line in closed curves. | Closed curve, strong correction. Follows closed curves. |
 | V | The line leaves the center before the correction takes effect. | More time to correct; slower. |
 
 RI is the radius of the inner wheel, not of the robot center:
@@ -165,7 +165,7 @@ RI is the radius of the inner wheel, not of the robot center:
 RI = map curve radius - (distance between wheels / 2)
 ~~~
 
-Use about 20 to 30% less, so the arc is a little more closed than the map. If the map curve is irregular (made with tape), find the RI by testing: lower it until the robot follows the whole curve. If even a low RI does not follow, MD0 (turn on its own axis) is the alternative.
+Use about 20 to 30% less, so the robot curve is a little more closed than the map. If the map curve is irregular (made with tape), find the RI by testing: lower it until the robot follows the whole curve. If even a low RI does not follow, MD0 (turn on its own axis) is the alternative.
 
 
 # Reference Link

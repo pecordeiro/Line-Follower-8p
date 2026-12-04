@@ -25,8 +25,6 @@ flag_right = 0
 flag_enable = 1
 count_bl = 0
 
-TOLERANCE = 100            # Modify - Starts the correction before reaching the leaving value
-
 CALIBRATION_FILE = "/home/pi/Line-Follower-8p/calibration.json"    # Modify
 
 
@@ -83,8 +81,8 @@ if __name__ == '__main__':
         calibration = json.load(file)
 
     threshold = calibration["threshold"]                        # Black/white limit of x1..x8
-    limit_x4 = calibration["leaving_x4"] + TOLERANCE            # x4 below this = leaving to the left
-    limit_x5 = calibration["leaving_x5"] + TOLERANCE            # x5 below this = leaving to the right
+    limit_x4 = calibration["leaving_x4"]            # x4 below this = leaving to the left (start the correction)
+    limit_x5 = calibration["leaving_x5"]            # x5 below this = leaving to the right (start the correction)
 
     sensor.write(b"$0,1,0#")            # Starts analog mode of the line sensor
 

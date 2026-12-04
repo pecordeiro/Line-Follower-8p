@@ -110,13 +110,13 @@ for i in OUTER:
     print(f"x{i+1} preto: {black[i]}")
     step += 1
 
-# Step 8 - Leaving to the left (x4 losing the line)
-input("\n8/9 - Coloque o robô SAINDO PARA A ESQUERDA (x4 começando a perder a linha) e pressione Enter")
+# Step 8 - Where the correction must start, leaving to the left (x4 losing the line)
+input("\n8/9 - Coloque onde deve começar a correção (Borda), saindo para a ESQUERDA (x4 perdendo a linha), e pressione Enter")
 leaving_left = read_average(SAMPLES)
 print(f"x4 saindo: {leaving_left[3]}")
 
-# Step 9 - Leaving to the right (x5 losing the line)
-input("\n9/9 - Coloque o robô SAINDO PARA A DIREITA (x5 começando a perder a linha) e pressione Enter")
+# Step 9 - Where the correction must start, leaving to the right (x5 losing the line)
+input("\n9/9 - Coloque onde deve começar a correção (Borda), saindo para a DIREITA (x5 perdendo a linha), e pressione Enter")
 leaving_right = read_average(SAMPLES)
 print(f"x5 saindo: {leaving_right[4]}")
 
