@@ -168,6 +168,16 @@ RI = map curve radius - (distance between wheels / 2)
 Use about 20 to 30% less, so the robot curve is a little more closed than the map. If the map curve is irregular (made with tape), find the RI by testing: lower it until the robot follows the whole curve. If even a low RI does not follow, MD0 (turn on its own axis) is the alternative.
 
 
+### Flowchart
+
+**Line_Sensor_8p.py**
+
+![](imgs/Flowchart_Line_Sensor_8p.png)
+
+**Calibration.py**
+
+![](imgs/Flowchart_Calibration.png)
+
 # Reference Link
 [SolisTecnologia website](https://www.solistecnologia.com.br/sobot)
 
