@@ -1,5 +1,5 @@
 # Solis Robot - SoBot
-![SoBot]([imgs/1796404217264_image.png](https://github.com/pecordeiro/Line-Follower-8p/blob/main/imgs/SOBOT_LS8LP.png?raw=true))
+![SoBot](imgs/SOBOT_LS8LP.png)
 # Introduction
 
 AMR (autonomous mobile robotics) platform equipped with a camera system, ultrasonic and photoelectric sensors, works with a high rate of precision and repeatability of its movements, as it uses stepper motors in its movement and navigation, the SoBot also can be termed as a research and development interface, as it facilitates the practical experimentation of algorithms from the simplest to the most complex level.
